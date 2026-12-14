@@ -22,4 +22,13 @@ File `H7ZKr7pkRMGntNvi4ixi0k`, page "Flows & States" (id `9:2`). Flows 01–10 a
 2. Save `map` to `map.json`. Call `upload_assets` with the frame ids from `map` as `nodeIds` (50 frames, one call).
 3. Save the returned `[targetNodeId, submitUrl]` pairs to `urls.json` and run `python3 figup.py map.json out/figcap2 urls.json`. URLs expire after 10 minutes.
 
-The proxy has to allow `mcp.figma.com` for step 3.
+### Refresh flows 01–10 after a UI change
+
+`frames-01-10.json` maps each existing frame (flows 01–10, light and dark, 120 frames) to its Figma node id. After re-running `figcap.js` for both themes:
+
+1. Call `upload_assets` with those node ids as `nodeIds`, at most 60 per call (two calls).
+2. Run `python3 figup.py frames-01-10.json out/figcap urls.json` once per call, with that call's URLs.
+
+The new image replaces the frame's fill, so names, positions and arrows stay as they are.
+
+The proxy has to allow `mcp.figma.com` for the upload steps.
