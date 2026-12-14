@@ -15,8 +15,8 @@
    PICTURE: the app itself, full screen on phones, in a quiet phone frame on desktop
    COLOUR and TYPE: warm paper ground, deep green = on budget, burnt orange = over; Inter */
 :root{color-scheme:light dark;--page:light-dark(#E4E0D6,#121614);--pink:light-dark(#17201B,#E8EDE9);--pmute:light-dark(#4F5852,#A9B3AD);}
-.phone{--bg:#F6F4EF;--surf:#fff;--ink:#17201B;--onink:#fff;--mute:#5B645E;--line:#E3E0D8;--soft:#EFECE5;--bd:#CFCAC0;--seg:#ECE9E2;--g:#5719B8;--gd:#3B1A6E;--gt:#EFE9FA;--gtx:#141414;--cta:#141414;--ctatx:#FFFFFF;--acc:#5719B8;--brandgrad:linear-gradient(135deg,#7A3FD6 0%,#5719B8 55%,#3D1383 100%);--gd:#3B1A6E;--gt:#E3F1E8;--o:#B5540F;--od:#7A3606;--ot:#FCEBDD;--warnt:#5B3A1F}
-.phone.dk{color-scheme:dark;--bg:#101412;--surf:#1A201D;--ink:#E8EDE9;--onink:#101412;--mute:#A3ADA7;--line:#2A322E;--soft:#232A26;--bd:#3A443F;--seg:#232A26;--g:#7A4BC4;--gd:#D6C2FA;--gt:#2A1A44;--gtx:#FFFFFF;--cta:#FFFFFF;--ctatx:#141414;--acc:#B98AF0;--brandgrad:linear-gradient(135deg,#7A3FD6 0%,#5719B8 55%,#3D1383 100%);--gd:#D6C2FA;--gt:#2A1A44;--o:#B55A18;--od:#F3AE7C;--ot:#3A2416;--warnt:#F2D6C2}
+.phone{--bg:#F6F4EF;--surf:#fff;--ink:#17201B;--onink:#fff;--mute:#5B645E;--line:#E3E0D8;--soft:#EFECE5;--bd:#878278;--seg:#ECE9E2;--g:#5719B8;--gd:#3B1A6E;--gt:#EFE9FA;--gtx:#141414;--cta:#141414;--ctatx:#FFFFFF;--acc:#5719B8;--brandgrad:linear-gradient(135deg,#7A3FD6 0%,#5719B8 55%,#3D1383 100%);--gd:#3B1A6E;--gt:#E3F1E8;--o:#B5540F;--od:#7A3606;--ot:#FCEBDD;--warnt:#5B3A1F}
+.phone.dk{color-scheme:dark;--bg:#101412;--surf:#1A201D;--ink:#E8EDE9;--onink:#101412;--mute:#A3ADA7;--line:#2A322E;--soft:#232A26;--bd:#707A74;--seg:#232A26;--g:#7A4BC4;--gd:#D6C2FA;--gt:#2A1A44;--gtx:#FFFFFF;--cta:#FFFFFF;--ctatx:#141414;--acc:#B98AF0;--brandgrad:linear-gradient(135deg,#7A3FD6 0%,#5719B8 55%,#3D1383 100%);--gd:#D6C2FA;--gt:#2A1A44;--o:#B55A18;--od:#F3AE7C;--ot:#3A2416;--warnt:#F2D6C2}
 .dk .ico.Order{background:#2C2640;color:#CDBFF7}.dk .ico.Groceries,.dk .ico.Cooked{background:#1C3140;color:#A9D3EE}.dk .ico.Snack,.dk .ico.No-cook{background:#3A2416;color:#F3AE7C}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--page);color:var(--pink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -31,7 +31,7 @@ button,input,select{font:inherit;color:inherit}
 .sbar{display:flex;justify-content:space-between;align-items:center;padding:10px 26px 2px;font-size:14px;font-weight:600;flex:none}
 .sbar i{display:inline-block;width:22px;height:11px;border:1.5px solid currentColor;border-radius:3px;position:relative;vertical-align:-1px}.sbar i:after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:currentColor;border-radius:1px}
 @media(max-width:600px){.stage{display:block;padding:0}.side{display:none}.phone{width:100%;height:100dvh;max-height:none;border:0;border-radius:0;box-shadow:none}.sbar{display:none}}
-.scr{flex:1;overflow-y:auto;padding:14px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.scr{flex:1;overflow-y:auto;scroll-padding:16px 0 128px;padding:14px 20px 20px;display:flex;flex-direction:column;gap:14px}
 .lgb{display:grid;gap:14px}
 .h1{font-size:24px;font-weight:700;margin:0;line-height:1.2}.h1.lg{font-size:28px;font-weight:800;letter-spacing:-.4px}
 .sub{font-size:13px;color:var(--mute);margin:0}
@@ -60,7 +60,7 @@ button,input,select{font:inherit;color:inherit}
 .amt{font-weight:700;white-space:nowrap}
 .warn{background:var(--ot);color:var(--warnt);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45}.warn b{color:var(--od)}
 .ok{background:var(--gt);color:var(--gd);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45}
-.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:10px;white-space:nowrap}.fit{background:var(--gt);color:var(--gd)}.over{background:var(--ot);color:var(--od)}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:10px;white-space:normal;text-wrap:balance}.fit{background:var(--gt);color:var(--gd)}.over{background:var(--ot);color:var(--od)}
 .meal{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:6px;text-align:left;cursor:pointer;width:100%}
 .meal.sel{border:2px solid var(--acc)}
 .meal{transition:transform .08s}.meal:active{transform:scale(.98)}
@@ -77,12 +77,12 @@ button,input,select{font:inherit;color:inherit}
 
 .kick{font-size:12px;font-weight:600;color:var(--mute);margin:0;letter-spacing:.2px}
 .money{display:flex;align-items:baseline;gap:4px;font-size:40px;font-weight:800}
-.money input{border:0;outline:0;background:transparent;font-size:46px;font-weight:800;width:100%;padding:0}
+.money input:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px;border-bottom-color:var(--acc)}.money input{border:0;border-bottom:2px solid var(--bd);outline:0;background:transparent;font-size:46px;font-weight:800;width:100%;padding:0}
 .field{display:grid;gap:6px}.field>span{font-size:14px;font-weight:600}.field input,.field select{height:52px;border-radius:12px;border:1px solid var(--bd);background:var(--surf);padding:0 14px;font-size:16px;width:100%}
-.sw{width:52px;height:32px;border-radius:16px;border:0;padding:3px;display:flex;background:#A9A59B;cursor:pointer;flex:none}
+.sw{width:52px;height:32px;border-radius:16px;border:0;padding:3px;display:flex;background:var(--bd);cursor:pointer;flex:none}
 .sw[aria-checked=true]{background:var(--acc);justify-content:flex-end}.sw i{width:26px;height:26px;border-radius:13px;background:#fff}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--seg);border-radius:14px;padding:4px}
-.seg button{height:42px;border:0;border-radius:11px;background:transparent;font-weight:600;color:var(--mute);cursor:pointer}.seg button[aria-checked=true]{background:var(--surf);color:var(--ink);font-weight:700}
+.seg button{height:42px;border:0;border-radius:11px;background:transparent;font-weight:600;color:var(--mute);cursor:pointer}.seg button[aria-checked=true]{background:var(--surf);color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--bd)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.steps i{height:5px;border-radius:3px;background:var(--bd)}.steps i.on{background:var(--g)}
 .top{display:flex;align-items:center;gap:8px}
 .back{width:44px;height:44px;margin-left:-10px;border:0;background:none;display:grid;place-items:center;cursor:pointer;flex:none}
@@ -165,7 +165,7 @@ button,input,select{font:inherit;color:inherit}
 .mg{background:var(--surf);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .mr{display:flex;align-items:center;gap:16px;width:100%;min-height:60px;padding:0 14px 0 18px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;position:relative}
 .mr+.mr::before{content:'';position:absolute;top:0;left:16px;right:16px;height:1px;background:var(--line)}
-.mr:active,.mr:focus-visible{background:var(--soft);outline:none}
+.mr:active{background:var(--soft)}.mr:focus-visible{background:var(--soft);outline:2px solid var(--acc);outline-offset:-2px}
 .mr .mi{display:grid;color:var(--ink);opacity:.72}.mr .mi svg{stroke-width:1.6}
 .mr .ml{flex:1;font-size:16px;font-weight:600;line-height:1.25;padding:12px 0}.mr .ml small{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-top:2px}
 .mr .mv{color:var(--mute);font-size:15px;font-weight:500;white-space:nowrap}
@@ -419,20 +419,22 @@ welcome:()=>`<div class="scr" style="background:var(--brandgrad);color:#fff;just
 <div style="display:grid;gap:10px"><button class="btn pri" data-go="onb1">Get started</button></div></div>`,
 signin:()=>{const ph=T.si.phone,ok=/^[6-9]\d{9}$/.test(ph);return `<div class="scr">${S.startD&&S.siSeen&&S.screen==='you'?top('Turn on backup','','you'):''}<div style="display:grid;gap:10px;margin-top:${S.screen==='you'?0:24}px">${LOGO(48)}<h1 class="h1 lg">Save your plan</h1><p class="sub" style="font-size:15px">Keep your log if you change phones.</p></div>
 <label class="field"><span>Mobile number</span><span style="display:flex;gap:8px"><span style="height:52px;display:grid;place-items:center;padding:0 14px;border:1px solid var(--bd);border-radius:12px;background:var(--surf);font-weight:600">+91</span><input data-inp="si.phone" inputmode="numeric" autocomplete="tel-national" value="${esc(ph)}" placeholder="10-digit number" aria-describedby="phh"></span></label>
-<p class="sub" id="phh" style="margin-top:-8px;${ph.length===10&&!ok?'color:var(--od);font-weight:600':''}">${ph.length===10&&!ok?'Indian mobile numbers start with 6, 7, 8 or 9.':'We\'ll text you a code.'}</p>
+<p class="sub" id="phh" style="margin-top:-8px;${ph.length===10&&!ok?'color:var(--od);font-weight:600':''}">${ph.length===10&&!ok?'Indian mobile numbers start with 6, 7, 8 or 9.':ph.length&&ph.length<10?(10-ph.length)+(ph.length===9?' more digit to go.':' more digits to go.'):'We\'ll text you a code.'}</p>
 <button class="btn pri" data-act="sendotp" ${ok?'':'disabled'} style="margin-top:auto">Send code</button><button class="btn txt" data-act="skipsignin">Skip for now</button></div>`},
 otp:()=>{const c=T.si.otp,p=T.si.phone;return `<div class="scr">${top('Enter the code','Sent to +91 '+p.slice(0,5)+' '+p.slice(5),'signin')}
-<input data-inp="si.otp" inputmode="numeric" autocomplete="one-time-code" aria-label="6-digit code" value="${esc(c)}" placeholder="••••••" style="height:64px;border-radius:14px;border:1px solid var(--bd);background:var(--surf);text-align:center;font-size:30px;font-weight:800;letter-spacing:12px;padding:0 0 0 12px">
+<input data-inp="si.otp" inputmode="numeric" autocomplete="one-time-code" aria-label="6-digit code" aria-describedby="otph" value="${esc(c)}" placeholder="••••••" style="height:64px;border-radius:14px;border:1px solid var(--bd);background:var(--surf);text-align:center;font-size:30px;font-weight:800;letter-spacing:12px;padding:0 0 0 12px">
+<p class="sub" id="otph" style="margin-top:-6px">${c.length&&c.length<6?(6-c.length)+(c.length===5?' more digit to go.':' more digits to go.'):'Paste or type the 6-digit code from the SMS.'}</p>
 <div class="spread"><span class="sub">Didn't get it?</span><button class="lnk" data-act="resend">Send again</button></div>
 <p class="sub" style="background:var(--soft);border-radius:12px;padding:10px 12px">Preview build: no SMS is sent. Any 6 digits work.</p>
 <button class="btn pri" data-act="verify" ${c.length===6?'':'disabled'} style="margin-top:auto">Verify</button></div>`},
 onb1:()=>{const o=O(),m=o.living==='partner'?'Partner':'Roommate';return `<div class="scr"><p class="sub" style="font-weight:600">Step 1 of 4</p>${steps(1)}<h1 class="h1 lg">About you</h1>
-<label class="field"><span>What should we call you?</span><input data-inp="onb.name" value="${esc(o.name)}" placeholder="Your first name" autocomplete="given-name"></label>
+<label class="field"><span>What should we call you?</span><input data-inp="onb.name" value="${esc(o.name)}" placeholder="Your first name" autocomplete="given-name" aria-describedby="nmh"></label>
+<p class="sub" id="nmh" style="margin-top:-8px">${o.name.trim()?'We use it to greet you.':'Add your name to continue.'}</p>
 <label class="field"><span>City</span><select data-set="onb.city">${['Bengaluru','Pune','Hyderabad','Delhi NCR','Mumbai','Chennai','Kolkata'].map(c=>`<option ${o.city===c?'selected':''}>${c}</option>`).join('')}</select></label>
 <fieldset style="border:0;margin:0;padding:0;display:grid;gap:10px"><legend class="lbl">How do you live?</legend>
 ${opt('onb.living','pg',o.living,'PG or hostel','')}${opt('onb.living','flat',o.living,'Shared flat','')}${opt('onb.living','partner',o.living,'With my partner','')}${opt('onb.living','alone',o.living,'Alone','')}</fieldset>
 ${o.living!=='alone'?`<label class="field"><span>${m}'s name <span style="color:var(--mute);font-weight:500">(optional)</span></span><input data-inp="onb.mate" value="${esc(o.mate)}" placeholder="${o.living==='partner'?'So you can share the budget':'Who do you split food with?'}"></label>`:''}
-<button class="btn pri" data-go="onb2" style="margin-top:auto">Next</button></div>`},
+<button class="btn pri" data-go="onb2" ${o.name.trim()?'':'disabled'} style="margin-top:auto">Next</button></div>`},
 onb2:()=>{const o=O();return `<div class="scr"><div class="spread"><p class="sub" style="font-weight:600">Step 2 of 4</p><button class="lnk" data-go="onb1">Back</button></div>${steps(2)}<h1 class="h1 lg">Can you cook where you live?</h1>
 <fieldset style="border:0;margin:0;padding:0;display:grid;gap:10px"><legend class="lbl" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Cooking setup</legend>
 ${opt('onb.kitchen','full',o.kitchen,'Full kitchen','','grocery')}${opt('onb.kitchen','plate',o.kitchen,'Hot plate or induction','','kadai')}${opt('onb.kitchen','none',o.kitchen,'No cooking','','tiffin')}</fieldset>
@@ -581,7 +583,7 @@ function logBody(){if(!T.log)T.log=blankLog();const L=T.log,amt=+L.amt||0,share=
 return `<div class="lgb">
 <div class="card" style="padding:16px 18px;display:grid;gap:6px;${big?'border:2px solid var(--o)':''}"><label for="amt" style="font-size:13px;font-weight:600;color:var(--mute)">Amount</label><div class="money">₹<input id="amt" inputmode="numeric" placeholder="0" value="${esc(L.amt)}" data-inp="log.amt" ${big?'aria-invalid="true" aria-describedby="amterr"':''}></div>
 ${big?`<p id="amterr" style="margin:0;font-size:13px;font-weight:600;color:var(--od)">${fmt(amt)} for one meal? That's ${amt>wb()?'more than your whole week':'most of your week'}. Did you mean ${fmt(amt/100)}?</p><button class="btn ter sm" data-act="fixamt" style="justify-self:start">Change to ${fmt(amt/100)}</button>`:''}
-<input aria-label="What was it" placeholder="What was it? (optional)" value="${esc(L.what)}" data-inp="log.what" style="border:0;border-top:1px solid var(--soft);padding:10px 0 0;outline:0;font-size:15px;background:transparent"></div>
+<input aria-label="What was it" placeholder="What was it? (optional)" value="${esc(L.what)}" data-inp="log.what" style="height:44px;border:1px solid var(--bd);border-radius:10px;padding:0 12px;font-size:15px;background:transparent;margin-top:6px"></div>
 <div><p class="lbl">When</p><div class="chips">${chip('log.when','today',L.when==='today','Today')}${chip('log.when','yesterday',L.when==='yesterday','Yesterday')}</div></div>
 <div><p class="lbl">Where from</p><div class="srcg">${['Order','Tiffin','Canteen'].concat(cooks()?['Groceries']:[],['No-cook','Snack']).map(s=>`<button class="src" data-k="log.src" data-v="${s}" aria-pressed="${L.src===s}">${IM(KIMG[s],48)}${s}</button>`).join('')}</div></div>
 <div><p class="lbl">Meal</p><div class="chips">${['Breakfast','Lunch','Dinner','Snack'].map(s=>chip('log.meal',s,L.meal===s,s)).join('')}</div></div>
@@ -602,7 +604,7 @@ const SAVE='<button class="btn pri" data-act="dsave">Save</button>',done='<butto
 const STAGE=(k,glow,hot)=>`<div class="hstage" style="--glow:${glow}"><span class="grip"></span><button class="hx" data-act="closesheet" aria-label="Close">×</button><span class="floor"></span>${IM(k,150,fresh?'intro':'',hot)}</div>`;
 if(T.sheet==='log'){const B=logBody(),m=B.match(/<button class="btn pri" data-act="save"[\s\S]*?<\/button>/);return FS('lg','Log a spend','',m?B.replace(m[0],''):B,m?m[0]:'')}
 if(T.sheet==='checkin'&&S.picked){const p=S.picked;return wrap('ck',`<div class="hd"><p class="sub">Dinner check-in</p><h2 id="ck" class="hh">Did you eat as planned?</h2></div>
-<div style="display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:14px;padding:14px 16px"><div style="flex:1"><p style="margin:0;font-weight:600">${esc(p.name)}</p><p class="sub">You picked this at ${clock(p.at)}</p></div><div class="amtx"><b>${fmt(p.price)}</b><button class="lnk" data-act="eatdiff" aria-label="Change amount, ${fmt(p.price)}">Edit</button></div></div>
+<div style="display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:14px;padding:14px 16px"><div style="flex:1"><p style="margin:0;font-weight:600">${esc(p.name)}</p><p class="sub">You picked this at ${clock(p.at)}</p></div><div class="amtx"><b>${fmt(p.price)}</b><button class="lnk" data-act="eatdiff" aria-label="Edit amount, ${fmt(p.price)}">Edit</button></div></div>
 <button class="btn pri" data-act="eatyes">Yes, log ${fmt(p.price)}</button><button class="btn sec" data-act="eatskip">No, I skipped it</button>`,STAGE(KIMG[p.kind]||'thali','rgba(242,165,65,.55)',1))}
 if(T.sheet==='quick'){const M=meals().filter(m=>!m.est).slice(0,4);return wrap('qk',`<div class="hd"><p class="sub">Dinner check-in</p><h2 id="qk" class="hh">What did you have for dinner?</h2></div>
 ${M.length?`<div class="card">${M.map(m=>`<button class="row" style="width:100%;border:0;border-top:1px solid var(--soft);background:none;text-align:left;cursor:pointer" data-act="qlog" data-v="${m.id}"><span class="ico pic" aria-hidden="true">${IM(KIMG[m.kind]||'thali',36)}</span><span class="t"><p>${esc(m.name)}</p><small>${esc(m.kind==='Cooked'?'Cooked':m.kind)}</small></span><span class="amt">${m.kind==='Cooked'?'₹0':fmt(m.price)}</span></button>`).join('')}</div>`:''}
@@ -628,7 +630,7 @@ return FS('rc',esc(m.name),r?`${esc(r.time)} · Serves ${esc(r.serves)}`:'No sav
 if(T.sheet==='papps'){const row=a=>{const ok=avail(a),on=appOn(a);return `<div class="ro apr${ok?'':' off'}">${tile(a,40)}<span class="ml">${a.n}${ok?(used(a)?'<small>Opened from Thali</small>':''):`<small>Not in ${esc(o.city)} yet</small>`}</span>${ok?`${used(a)?'':`<a class="getb" href="${esc(store(a))}" target="_blank" rel="noopener">Get</a>`}<button class="sw" role="switch" aria-checked="${on}" aria-label="Use ${a.n}" data-act="appt" data-v="${a.id}"><i></i></button>`:''}</div>`};
 return FS('pap','Food apps','Turn on the ones you use.',`<p class="kick" style="margin:0">Food delivery</p><div class="rl apl">${APPS.filter(a=>a.t==='food').map(row).join('')}</div><p class="kick" style="margin:6px 0 0">Groceries</p><div class="rl apl">${APPS.filter(a=>a.t==='grocery').map(row).join('')}</div><p class="sub" style="margin:0">Thali only opens these apps. It never sees your account.</p>`,done)}
 if(T.sheet==='ordered'&&T.away){const w=T.away,a=APPS.find(x=>x.id===w.id);return wrap('od',`<div class="hd"><p class="sub">Back from ${esc(a.n)}</p><h2 id="od" class="hh">${w.ctx==='list'?'Did you buy it?':'Did you order?'}</h2></div>
-<div style="display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:14px;padding:14px 16px">${tile(a,36)}<p style="margin:0;font-weight:600;flex:1">${esc(w.what)}</p><div class="amtx"><b>${fmt(w.amt)}</b><button class="lnk" data-act="awaydiff" aria-label="Change amount, ${fmt(w.amt)}">Edit</button></div></div>
+<div style="display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:14px;padding:14px 16px">${tile(a,36)}<p style="margin:0;font-weight:600;flex:1">${esc(w.what)}</p><div class="amtx"><b>${fmt(w.amt)}</b><button class="lnk" data-act="awaydiff" aria-label="Edit amount, ${fmt(w.amt)}">Edit</button></div></div>
 <button class="btn pri" data-act="awayyes">Yes, log ${fmt(w.amt)}</button><button class="btn sec" data-act="awayno">${w.ctx==='list'?'No, not yet':"No, I didn't order"}</button>`,STAGE(w.ctx==='list'?'grocery':'bag','rgba(242,165,65,.5)'))}
 if(T.sheet==='pname')return FS('pn','Your name','',`<label class="field"><span>First name</span><input data-inp="onb.name" value="${esc(o.name)}" placeholder="Your first name" autocomplete="given-name"></label>`,done);
 if(T.sheet==='pbudget')return FS('pb','Food budget','',`<div class="seg" role="radiogroup" aria-label="Budget period">${['daily','weekly','monthly'].map(p=>`<button role="radio" aria-checked="${o.period===p}" data-act="period" data-v="${p}">${p[0].toUpperCase()+p.slice(1)}</button>`).join('')}</div><div class="money" style="font-size:30px">₹<input inputmode="numeric" aria-label="Budget amount" value="${esc(o.budget)}" data-inp="onb.budget" style="font-size:32px"></div><p class="sub">${fmt(wb())} a week · ${fmt(wb()/7)} a day</p>`,done);
@@ -654,6 +656,7 @@ else{const scr=S.stage==='app'?S.screen:S.stage;body=(V[scr]||V.home)()}
 const pn=T.notif==='planned'&&S.picked,nt=T.notif&&!T.splash&&S.stage==='app'?`<div class="notif" role="status"><button data-act="opennotif" style="all:unset;display:flex;gap:12px;flex:1;cursor:pointer">${LOGO(36)}<span style="flex:1"><span class="spread" style="font-size:12px"><b>THALI</b><small>now</small></span><p><b>Dinner check-in</b></p><p>${pn?`Had the ${esc(S.picked.name.split(',')[0].toLowerCase())}? Tap to log ${fmt(S.picked.price)}.`:'What did you have tonight? Log it in one tap.'}</p></span></button><button class="back" style="margin:-8px -10px 0 0" data-act="closenotif" aria-label="Dismiss">${svg('x',16)}</button></div>`:'';
 phone.classList.toggle('dk',dark()&&!T.splash);phone.innerHTML=(T.splash?'':sbar())+body+nt+sheetHTML()+(T.toast?`<div class="toast" role="status" aria-live="polite">${LK(T.toast)?`<span class="lot" data-lt="${LK(T.toast)}" aria-hidden="true"></span>`:''}<span>${esc(T.toast)}</span></div>`:'');
 phone.querySelectorAll('.sheet.flat').forEach(sh=>{const b=sh.querySelector('.shb');if(!b||!sh.parentElement)return;const cap=sh.parentElement.clientHeight*.92,hd=sh.querySelector('.shh')?.offsetHeight||0,ft=sh.querySelector('.shf')?.offsetHeight||0,pb=parseFloat(getComputedStyle(sh).paddingBottom)||0;b.style.maxHeight=Math.max(120,cap-hd-ft-pb)+'px'});
+if(T.sheet)for(const ch of phone.children){if(!ch.classList.contains('over-wrap')&&!ch.classList.contains('toast'))ch.inert=true}
 phone.style.background=T.splash||S.stage==='welcome'?'#5719B8':'';phone.style.color=T.splash||S.stage==='welcome'?'#fff':'';
 if(aid){const el=phone.querySelector(`[data-inp="${aid}"]`);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
 if(opening){const h=phone.querySelector('.sheet h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}

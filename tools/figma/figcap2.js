@@ -19,7 +19,7 @@ const back=async()=>{await p.clock.setSystemTime(new Date(await p.evaluate(()=>D
 await p.goto(APP);await W(2400);
 // ---- Onboarding: other paths + input errors
 await p.tap('text=Get started');
-await st('14 Errors and limits','01','Name empty: Next still enabled (no check)',async()=>{await p.evaluate(()=>document.querySelector('.phone .scr').scrollTo(0,9999))});
+await st('14 Errors and limits','01','Name empty: Next disabled, hint shown',async()=>{await p.evaluate(()=>document.querySelector('.phone .scr').scrollTo(0,9999))});
 await p.fill('[data-inp="onb.name"]','Rahul');
 await st('11 Onboarding, other paths','01','Shared flat: roommate name',async()=>{await p.tap('text=Shared flat');await W(200);await p.locator('input[placeholder*="split food"]').fill('Vikram')});
 await p.tap('text=Next');await p.tap('text=Full kitchen');await p.tap('text=Next');
