@@ -2,9 +2,11 @@
 
 Surface, 1px line border, radius 16, padding 12px 14px. Press scales to 0.98 in 80ms.
 
-Thumbnail slot 64 by 64, 12px from the text. The sprite is cropped to its solid drawing (the `CROP` table: union of all 24 frames, alpha above 24) and fitted inside the slot with `IMC(kind, 64, 64)`. Still frame and animation share one size. Never resize the image with CSS.
+Thumbnail: a 64 by 64 tile, radius 14, `--soft` fill (#EFECE5 light, #232A26 dark), 12px from the text. The sprite is cropped to its solid drawing (the `CROP` table: union of all 24 frames, alpha above 24) and fitted inside the tile with a 5px inset: `IMC(kind, 54, 54)`. Still frame and animation share one size. Never resize the image with CSS.
 
-The cropped object is centred in the slot. The soft shadow is not part of the crop and may spill past the slot; it is never clipped. Tall objects (tiffin, bag) are limited by the slot height, so they stay narrower than round ones (chaat, thali): measured object-to-text gap on iPhone 13 is 27px for the tiffin and 15px for the chaat bowl. That difference is the object's shape, not padding.
+The tile, not the object, is the shape the eye lines up, so tall objects (tiffin 28px wide) and round ones (chaat 51px wide) no longer leave different gaps before the text. The soft shadow stays inside the tile, so nothing is clipped and steam can rise above it.
+
+Entry rows on Home use the same treatment at 36px (`.ico.pic`, object fitted in 30px).
 
 The row (`.meal .mr`) resets padding and min-height. A menu row elsewhere in the app also uses `.mr`, and its 18px left padding used to leak into the card.
 
