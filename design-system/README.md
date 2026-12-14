@@ -97,9 +97,9 @@ Finding: the sheet title sits 24px from the left edge while body content sits at
 
 ## 9. Meal card and thumbnail
 - Card `.meal`: surf, 1px --line, radius 16, padding 12px 14px, gap 6px, press scale .98 (80ms), reduced-motion off.
-- Row `.mr`: thumb slot 80 × 64, then 10px gap, then text.
-- Thumb `.th img`: 80px, pulled left 14px (`margin-left:-14px`). The sprite has transparent margins, so the visible object sits about 60px from the card edge on the tiffin card. Fix by cropping the sprite assets.
-- Price: 15px bold, right-aligned, nowrap. Fits pill: purple tint, 12px.
+- Row `.meal .mr`: thumbnail slot 72 × 64, then 10px gap, then text. The row resets padding and min-height, because a menu row elsewhere in the app also uses the class `.mr`.
+- Thumbnail: the sprite renders at 72px (`IM(kind, 72)`) for both the still frame and the animation. Do not resize `.th img` with CSS: it splits the still frame from the animation strip. The sprites keep 4–15% transparent margin per side, measured across all frames; cropping was not needed.
+- Name 16px bold, price 18px bold, right-aligned, nowrap. Fits pill: purple tint, 12px.
 
 ## 10. Checks before release
 1. Every colour is a token, except the two sprite palettes and the nav gradient.
@@ -117,6 +117,7 @@ Inter (Google Fonts, OFL). Weights 400, 500, 600, 700, 800. Full specimen in the
 - Replace the stale comment in the CSS header.
 - Remove the duplicate --gd/--gt.
 - Move nav active colour to --ink.
-- Crop meal sprites to visible bounds.
+- Rename the menu row class `.mr` so it no longer collides with the meal card row.
+- Light-mode Fits pill uses the old green tint (--gt #E3F1E8) with purple text; dark mode is purple. Pick one.
 - Decide sheet title alignment (24px or 20px).
 - Trim the type scale to 6 steps and the radius set to 5.
