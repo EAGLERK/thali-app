@@ -82,10 +82,10 @@ Rule: chips filter or toggle, the segmented control switches views. Do not mix t
 - Option row: `.opt`, radius 14, border --line, 2px acc border when selected, 20px native radio/check tinted with --acc.
 
 ## 7. Bottom nav and FAB
-- Nav: glass capsule (`.nav`), radius 999, 5 columns, margin 14px sides, backdrop blur 18px. Tabs: 52px min tap, labels 11px 600. Current tab: ink #141414 and bold, icon filled.
+- Nav: glass capsule (`.nav`), radius 999, 5 columns, margin 14px sides, backdrop blur 18px. Tabs: 52px min tap, labels 11px 600. Current tab: ink #141414 (white in dark), bold label, icon stroke 2.5. Icons are always outlines, never filled.
 - FAB: 58px circle, --brandgrad, white plus icon 26px, sits in the centre column. Action: `newlog`.
 
-Finding: active-tab colour is hard-coded #141414, not --ink. In dark mode it will not follow the theme. Change to `var(--ink)`. Dark-mode nav labels were not checked.
+Finding: active-tab colour is hard-coded (#141414 light, #FFFFFF dark) instead of using --ink.
 
 ## 8. Bottom sheets
 - Container: `.sheet`, surf fill, top radius 24 (flat sheet 28), max height 92%.
@@ -98,7 +98,8 @@ Finding: the sheet title sits 24px from the left edge while body content sits at
 ## 9. Meal card and thumbnail
 - Card `.meal`: surf, 1px --line, radius 16, padding 12px 14px, gap 6px, press scale .98 (80ms), reduced-motion off.
 - Row `.meal .mr`: thumbnail slot 72 × 64, then 10px gap, then text. The row resets padding and min-height, because a menu row elsewhere in the app also uses the class `.mr`.
-- Thumbnail: the sprite renders at 72px (`IM(kind, 72)`) for both the still frame and the animation. Do not resize `.th img` with CSS: it splits the still frame from the animation strip. The sprites keep 4–15% transparent margin per side, measured across all frames; cropping was not needed.
+- Thumbnail: the sprite renders at 72px (`IM(kind, 72)`) for both the still frame and the animation. Do not resize `.th img` with CSS: it splits the still frame from the animation strip.
+- Left alignment: each sprite has a transparent left margin (4–15%, measured across all frames). The `INK` table in the app holds it per sprite, and the card shifts the sprite left by that amount, so every illustration starts on the card's content edge. Re-measure `INK` if the artwork changes.
 - Name 16px bold, price 18px bold, right-aligned, nowrap. Fits pill: purple tint, 12px.
 
 ## 10. Checks before release
