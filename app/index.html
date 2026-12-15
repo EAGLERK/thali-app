@@ -39,7 +39,7 @@ button,input,select{font:inherit;color:inherit}
 .card{background:var(--surf);border:1px solid var(--line);border-radius:16px}
 .hero{background:var(--brandgrad);color:#fff;border-radius:20px;padding:18px;display:grid;gap:12px}
 .hero.ov{background:var(--o)}
-.big{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1}
+.big{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1}.big{font-variant-numeric:tabular-nums}.tk{white-space:nowrap}.tkc{display:inline-block;position:relative;line-height:1}.tkh{visibility:hidden}.tkw{position:absolute;inset:0 -.06em;overflow:hidden}.tks{position:absolute;left:.06em;right:.06em;top:0}.tks i{display:block;height:1em;line-height:1;font-style:normal;text-align:center}
 .bar{height:10px;border-radius:5px;background:rgba(255,255,255,.28);overflow:hidden}.bar>i{display:block;height:100%;background:var(--surf);border-radius:5px}
 .bar.lt{background:var(--soft)}.bar.lt>i{background:var(--g)}.bar.lt.ov>i{background:var(--o)}
 .spread{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
@@ -60,7 +60,7 @@ button,input,select{font:inherit;color:inherit}
 .amt{font-weight:700;white-space:nowrap}
 .warn{background:var(--ot);color:var(--warnt);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45}.warn b{color:var(--od)}
 .ok{background:var(--gt);color:var(--gd);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45}
-.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:10px;white-space:normal;text-wrap:balance}.fit{background:var(--gt);color:var(--gd)}.over{background:var(--ot);color:var(--od)}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:10px;white-space:normal;text-wrap:balance;flex-shrink:0}.fit{background:var(--gt);color:var(--gd)}.over{background:var(--ot);color:var(--od)}
 .meal{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:6px;text-align:left;cursor:pointer;width:100%}
 .meal.sel{border:2px solid var(--acc)}
 .meal{transition:transform .08s}.meal:active{transform:scale(.98)}
@@ -212,6 +212,38 @@ background:radial-gradient(60% 70% at 50% 72%,var(--glow) 0%,rgba(0,0,0,0) 70%),
 [tabindex="-1"]:focus{outline:none}
 .btn:disabled{opacity:.6}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* island confirmation (ref: Plasma deposit banner, Cash App lock): grows from the top centre, holds, shrinks back */
+.toast.isl{left:50%;right:auto;bottom:auto;top:calc(6px + env(safe-area-inset-top));width:calc(100% - 20px);max-width:420px;min-height:58px;border-radius:22px;padding:10px 16px 10px 12px;transform:translateX(-50%);transform-origin:50% 0;animation:none;box-shadow:0 12px 32px -12px rgba(0,0,0,.55)}
+.over-wrap~.toast.isl{top:calc(6px + env(safe-area-inset-top));right:auto}.toast.isl .it{display:grid;gap:1px;min-width:0}.toast.isl .it b{font-size:15px;font-weight:700}.toast.isl .it small{font-size:13px;opacity:.82}
+.toast.isl.in{animation:islIn .48s cubic-bezier(.2,1.2,.35,1) both}.toast.isl.in>*{animation:islC .28s .14s ease-out both}
+.toast.isl.out{animation:islOut .26s cubic-bezier(.5,0,.75,0) both}.toast.isl.out>*{animation:islCo .12s ease-in both}
+@keyframes islIn{from{transform:translateX(-50%) scale(.34,.6);opacity:0}30%{opacity:1}}
+@keyframes islOut{to{transform:translateX(-50%) scale(.34,.6);opacity:0}}
+@keyframes islC{from{opacity:0;transform:translateY(-4px)}}@keyframes islCo{to{opacity:0}}
+@media (prefers-reduced-motion: reduce){.toast.isl.in,.toast.isl.out,.toast.isl.in>*,.toast.isl.out>*{animation:none}}
+
+/* sheet open: the screen behind recedes (ref: Plasma transaction sheet) */
+.phone.rcd>.scr{transform:scale(.94) translateY(4px);transform-origin:50% 0}
+.phone.rcd-in>.scr{animation:rcdIn .42s cubic-bezier(.2,.9,.3,1) both}.phone.rcd-out>.scr{animation:rcdOut .3s cubic-bezier(.2,.9,.3,1) both}
+@keyframes rcdIn{from{transform:none}}@keyframes rcdOut{from{transform:scale(.94) translateY(4px)}}
+@media (prefers-reduced-motion: reduce){.phone.rcd>.scr{transform:none}}
+
+/* warning CTA: slow moving warm gradient (ref: Plasma button error); every stop keeps white text >= 4.95:1 */
+.btn.pri.warn{position:relative;overflow:hidden;isolation:isolate;background:#9A3D0A;color:#fff}
+.btn.pri.warn::before{content:'';position:absolute;top:0;bottom:0;left:-100%;width:300%;z-index:-1;background:radial-gradient(40% 120% at 20% 50%,#C2410C,transparent 70%),radial-gradient(35% 140% at 55% 60%,#7A3606,transparent 70%),radial-gradient(40% 120% at 85% 40%,#B5540F,transparent 70%),#9A3D0A;animation:plasma 7s ease-in-out var(--ph,0s) infinite alternate}
+@keyframes plasma{to{transform:translateX(33.3%)}}
+.win{animation:wIn .34s cubic-bezier(.2,1,.3,1) both}@keyframes wIn{from{opacity:0;transform:translateY(-6px)}}
+@media (prefers-reduced-motion: reduce){.btn.pri.warn::before,.win{animation:none}}
+
+/* welcome: dishes orbit the thali (ref: Swiggy Gourmet header), features pop in one by one (ref: Bevel cards) */
+.orb{position:relative;width:300px;height:300px;margin:-18px -44px -22px auto;isolation:isolate}.orb .wl-hero{margin:0;z-index:1}
+.orbi{position:absolute;left:0;top:0;z-index:3;pointer-events:none;offset-path:path('M150 228 A166 64 0 1 1 150 100 A166 64 0 1 1 150 228');offset-rotate:0deg;offset-anchor:center;animation:orbit 18s linear var(--d,0s) infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.orbi .i3{pointer-events:none}
+@keyframes orbit{0%{offset-distance:0%;z-index:3;scale:1;opacity:1}24.9%{z-index:3}25%{z-index:0}50%{scale:.62;opacity:.75}74.9%{z-index:0}75%{z-index:3}100%{offset-distance:100%;z-index:3;scale:1;opacity:1}}
+.vp li{animation:vpIn .5s cubic-bezier(.2,1.3,.4,1) both}.vp li:nth-child(1){animation-delay:.25s}.vp li:nth-child(2){animation-delay:.33s}.vp li:nth-child(3){animation-delay:.41s}
+@keyframes vpIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
+@media (prefers-reduced-motion: reduce){.orbi{display:none}.vp li{animation:none}}
 </style>
 </head>
 <body>
@@ -339,7 +371,8 @@ const dinnerDone=()=>todayE().some(e=>e.meal==='Dinner');
 const takeaways=()=>weekE().filter(e=>e.meal==='Dinner'&&e.src==='Order').length;
 const cookBudget=()=>Math.round(wb()*0.8/50)*50;
 
-function toast(t){T.toast=t;T.toastAt=performance.now();clearTimeout(toast.h);toast.h=setTimeout(()=>{T.toast='';render()},2800)}
+function toast(t){T.toast=t;T.toastAt=performance.now();T.toastOut=false;clearTimeout(toast.h);clearTimeout(toast.o);toast.o=setTimeout(()=>{if(T.toast){T.toastOut=true;render()}},2540);toast.h=setTimeout(()=>{T.toast='';T.toastOut=false;render()},2800)}
+document.addEventListener('focusin',e=>{const t=document.querySelector('.toast.isl');if(!t||!T.toast||!e.target.getBoundingClientRect)return;const a=t.getBoundingClientRect(),b=e.target.getBoundingClientRect();if(b.top<a.bottom&&b.bottom>a.top){t.style.visibility='hidden';clearTimeout(toast.o);clearTimeout(toast.h);toast.h=setTimeout(()=>{T.toast='';T.toastOut=false;render()},60)}});
 function go(s){S.screen=s;T.sheet=null;render();phone.querySelector('.scr')?.scrollTo(0,0)}
 function addEntry(e){e.id=S.nid++;S.entries.push(e);return e}
 
@@ -414,7 +447,7 @@ const top=(t,sub,back)=>`<div class="top"><button class="back" data-go="${back}"
 
 /* ---------- screens ---------- */
 const V={
-welcome:()=>`<div class="scr" style="background:var(--brandgrad);color:#fff;justify-content:space-between;padding-top:40px"><div style="display:grid;gap:18px"><div style="display:flex;align-items:center;gap:10px">${LOGO(40,'#fff','#5719B8')}<b style="font-size:20px">Thali</b></div><h1 class="h1 lg" style="font-size:34px;line-height:1.1;margin:0">Eat well on<br>what you have.</h1>${IM('thalihero',300,'wl-hero',1)}
+welcome:()=>`<div class="scr" style="background:var(--brandgrad);color:#fff;justify-content:space-between;padding-top:40px"><div style="display:grid;gap:18px"><div style="display:flex;align-items:center;gap:10px">${LOGO(40,'#fff','#5719B8')}<b style="font-size:20px">Thali</b></div><h1 class="h1 lg" style="font-size:34px;line-height:1.1;margin:0">Eat well on<br>what you have.</h1><div class="orb">${IM('thalihero',300,'wl-hero',1)}${['chai','tiffin','kadai','chaat'].map((k,i)=>`<span class="orbi" aria-hidden="true" style="--d:-${i*4.5}s">${IMC(k,48,48)}</span>`).join('')}</div>
 <ul class="vp"><li>${svg('home',22)}<div><b>Know what you can spend today</b></div></li><li>${svg('plan',22)}<div><b>Real prices, fees included</b></div></li><li>${svg('splits',22)}<div><b>Split with roommates</b></div></li></ul></div>
 <div style="display:grid;gap:10px"><button class="btn pri" data-go="onb1">Get started</button></div></div>`,
 signin:()=>{const ph=T.si.phone,ok=/^[6-9]\d{9}$/.test(ph);return `<div class="scr">${S.startD&&S.siSeen&&S.screen==='you'?top('Turn on backup','','you'):''}<div style="display:grid;gap:10px;margin-top:${S.screen==='you'?0:24}px">${LOGO(48)}<h1 class="h1 lg">Save your plan</h1><p class="sub" style="font-size:15px">Keep your log if you change phones.</p></div>
@@ -572,17 +605,17 @@ return `<div class="scr sv"><div class="srow"><label class="sbox">${svg('search'
 function tonight(){const a=todayLeft(),list=meals().filter(m=>S.filter==='All'||m.kind===S.filter||(S.filter==='Cook'&&m.kind==='Cooked'));
 return `<button class="srch" data-act="search" aria-label="Search meals and recipes">${svg('search',18)}<span>Search meals and recipes</span></button><div class="chips rail">${['All','Tiffin','Order','No-cook'].concat(cooks()?['Cook']:[]).map(f=>chip('filter',f,S.filter===f,f)).join('')}</div>
 <p class="sub" style="font-weight:600;color:var(--gtx)">${list.some(m=>m.est)?'Typical prices until you log your own':''}</p>
-${list.map(m=>{const c=cheapest(m),own=m.note.startsWith('You paid')||m.note.startsWith('Average'),show=c&&!own?c.p.tot:m.price,d=a-show;return `<button class="meal ${S.picked?.id===m.id?'sel':''}" data-pick="${m.id}"><span class="mr"><span class="th">${IMC(KIMG[m.kind]||'thali',54,54,S.picked?.id===m.id)}</span><span class="spread" style="font-size:inherit;flex:1"><span><span class="kick">${esc(m.k)}</span><br><b style="font-size:16px">${esc(m.name)}</b></span><b style="font-size:18px">${fmt(show)}</b></span></span><span class="spread"><span class="sub">${c&&!own?`<b style="color:var(--gtx)">Cheapest on ${c.a.n}</b> · ${cmpApps(m).length} apps`:esc(m.note)}</span><span class="pill ${d>=0?'fit':'over'}">${d>=0?'Fits · '+fmt(d)+' left':fmt(-d)+' over today'}</span></span></button>`}).join('')||'<p class="sub">Nothing here yet.</p>'}
+${list.map(m=>{const c=cheapest(m),own=m.note.startsWith('You paid')||m.note.startsWith('Average'),show=c&&!own?c.p.tot:m.price,d=a-show;return `<button class="meal ${S.picked?.id===m.id?'sel':''}" data-pick="${m.id}"><span class="mr"><span class="th">${IMC(KIMG[m.kind]||'thali',54,54,S.picked?.id===m.id)}</span><span class="spread" style="font-size:inherit;flex:1"><span><span class="kick">${esc(m.k)}</span><br><b style="font-size:16px">${esc(m.name)}</b></span><b style="font-size:18px">${fmt(show)}</b></span></span><span class="spread"><span class="sub">${c&&!own?`<b style="color:var(--gtx)">Cheapest on ${c.a.n}</b> · ${cmpApps(m).length} apps`:esc(m.note)}</span><span class="pill ${d>=0?'fit':'over'}">${d>=0?fmt(d)+' left':fmt(-d)+' over today'}</span></span></button>`}).join('')||'<p class="sub">Nothing here yet.</p>'}
 <button class="btn ter" data-act="newplace">+ Add a place</button>`}
 function net(){const SP=S.entries.filter(e=>e.split&&!e.split.settled),TP=S.theyPaid.filter(x=>!x.settled);return SP.reduce((a,e)=>a+e.split.total-e.amt,0)-TP.reduce((a,x)=>a+x.share,0)}
 function avgTakeaway(){const o=S.entries.filter(e=>e.meal==='Dinner'&&e.src==='Order');return o.length?sum(o)/o.length:300*K()}
 const blankLog=()=>({amt:'',what:'',when:'today',src:'Order',meal:new Date().getHours()<11?'Breakfast':new Date().getHours()<16?'Lunch':'Dinner',split:false,by:'Me'});
 
 /* ---------- sheets ---------- */
-function logBody(){if(!T.log)T.log=blankLog();const L=T.log,amt=+L.amt||0,share=L.split?amt/2:amt,after=leftW()-share,big=amt>Math.max(1000,wb()*0.6);
+function logBody(){if(!T.log)T.log=blankLog();const L=T.log,amt=+L.amt||0,share=L.split?amt/2:amt,after=leftW()-share,big=amt>Math.max(1000,wb()*0.6);if(big&&!L.warnAt)L.warnAt=performance.now();if(!big)L.warnAt=0;const wIn=big&&performance.now()-L.warnAt<450;
 return `<div class="lgb">
 <div class="card" style="padding:16px 18px;display:grid;gap:6px;${big?'border:2px solid var(--o)':''}"><label for="amt" style="font-size:13px;font-weight:600;color:var(--mute)">Amount</label><div class="money">₹<input id="amt" inputmode="numeric" placeholder="0" value="${esc(L.amt)}" data-inp="log.amt" ${big?'aria-invalid="true" aria-describedby="amterr"':''}></div>
-${big?`<p id="amterr" style="margin:0;font-size:13px;font-weight:600;color:var(--od)">${fmt(amt)} for one meal? That's ${amt>wb()?'more than your whole week':'most of your week'}. Did you mean ${fmt(amt/100)}?</p><button class="btn ter sm" data-act="fixamt" style="justify-self:start">Change to ${fmt(amt/100)}</button>`:''}
+${big?`<p id="amterr" class="${wIn?'win':''}" style="margin:0;font-size:13px;font-weight:600;color:var(--od)">${fmt(amt)} for one meal? That's ${amt>wb()?'more than your whole week':'most of your week'}. Did you mean ${fmt(amt/100)}?</p><button class="btn ter sm ${wIn?'win':''}" data-act="fixamt" style="justify-self:start">Change to ${fmt(amt/100)}</button>`:''}
 <input aria-label="What was it" placeholder="What was it? (optional)" value="${esc(L.what)}" data-inp="log.what" style="height:44px;border:1px solid var(--bd);border-radius:10px;padding:0 12px;font-size:15px;background:transparent;margin-top:6px"></div>
 <div><p class="lbl">When</p><div class="chips">${chip('log.when','today',L.when==='today','Today')}${chip('log.when','yesterday',L.when==='yesterday','Yesterday')}</div></div>
 <div><p class="lbl">Where from</p><div class="srcg">${['Order','Tiffin','Canteen'].concat(cooks()?['Groceries']:[],['No-cook','Snack']).map(s=>`<button class="src" data-k="log.src" data-v="${s}" aria-pressed="${L.src===s}">${IM(KIMG[s],48)}${s}</button>`).join('')}</div></div>
@@ -590,7 +623,7 @@ ${big?`<p id="amterr" style="margin:0;font-size:13px;font-weight:600;color:var(-
 ${splitsOn()?`<div class="card" style="padding:14px 16px;display:flex;align-items:center;gap:12px"><div style="flex:1"><p id="spl" style="margin:0;font-weight:600">Split with ${esc(mate())}</p><p class="sub">${L.split&&amt?`${esc(mate())} owes you ${fmt(amt/2)}`:'Off · the whole amount counts as yours'}</p></div><button class="sw" role="switch" aria-checked="${L.split}" aria-labelledby="spl" data-act="split"><i></i></button></div>`:''}
 ${O().living==='partner'?`<div><p class="lbl">Paid by</p><div class="chips">${chip('log.by','Me',L.by==='Me','Me')}${chip('log.by',mate(),L.by===mate(),esc(mate()))}</div></div>`:''}
 ${amt?`<div class="${after<0?'warn':'ok'}" style="display:flex;justify-content:space-between;gap:10px"><span>After this, left this week</span><b style="font-size:18px">${fmt(after)}</b></div>`:''}
-<button class="btn pri" data-act="save" ${amt?'':'disabled'}>${big?'Save '+fmt(amt)+' anyway':amt?'Save '+fmt(amt):'Save'}</button></div>`}
+<button class="btn pri${big?' warn':''}" data-act="save" ${amt?'':'disabled'}${big?` style="--ph:-${Math.round(performance.now()%7000)}ms"`:''}>${big?'Save '+fmt(amt)+' anyway':amt?'Save '+fmt(amt):'Save'}</button></div>`}
 function sheetHTML(){
 const fresh=T.shown!==T.sheet;T.shown=T.sheet;
 const wrap=(id,inner,stage,flat)=>`<div class="over-wrap${fresh?' in':''}" data-act="closesheet"><section class="sheet${stage?' hero':''}${flat?' flat':''}" role="dialog" aria-modal="true" aria-labelledby="${id}" data-stop>${stage?stage:flat?'':'<span class="grip"></span>'}${inner}</section></div>`;
@@ -602,7 +635,7 @@ const GRID=(path,cur,list)=>{const v=T.dr&&T.dr.p===path?T.dr.v:cur;return `<div
 const SAVE='<button class="btn pri" data-act="dsave">Save</button>',done='<button class="btn pri" data-act="closesheet">Done</button>';
 // District-style stage: dark, a soft glow in the dish's own colour, the 3D object large; it plays its animation as the sheet rises
 const STAGE=(k,glow,hot)=>`<div class="hstage" style="--glow:${glow}"><span class="grip"></span><button class="hx" data-act="closesheet" aria-label="Close">×</button><span class="floor"></span>${IM(k,150,fresh?'intro':'',hot)}</div>`;
-if(T.sheet==='log'){const B=logBody(),m=B.match(/<button class="btn pri" data-act="save"[\s\S]*?<\/button>/);return FS('lg','Log a spend','',m?B.replace(m[0],''):B,m?m[0]:'')}
+if(T.sheet==='log'){const B=logBody(),m=B.match(/<button class="btn pri[^"]*" data-act="save"[\s\S]*?<\/button>/);return FS('lg','Log a spend','',m?B.replace(m[0],''):B,m?m[0]:'')}
 if(T.sheet==='checkin'&&S.picked){const p=S.picked;return wrap('ck',`<div class="hd"><p class="sub">Dinner check-in</p><h2 id="ck" class="hh">Did you eat as planned?</h2></div>
 <div style="display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:14px;padding:14px 16px"><div style="flex:1"><p style="margin:0;font-weight:600">${esc(p.name)}</p><p class="sub">You picked this at ${clock(p.at)}</p></div><div class="amtx"><b>${fmt(p.price)}</b><button class="lnk" data-act="eatdiff" aria-label="Edit amount, ${fmt(p.price)}">Edit</button></div></div>
 <button class="btn pri" data-act="eatyes">Yes, log ${fmt(p.price)}</button><button class="btn sec" data-act="eatskip">No, I skipped it</button>`,STAGE(KIMG[p.kind]||'thali','rgba(242,165,65,.55)',1))}
@@ -654,7 +687,7 @@ let body;
 if(T.splash)body=`<div class="splash">${LOGO(84,'#fff','#5719B8')}<b>Thali</b></div>`;
 else{const scr=S.stage==='app'?S.screen:S.stage;body=(V[scr]||V.home)()}
 const pn=T.notif==='planned'&&S.picked,nt=T.notif&&!T.splash&&S.stage==='app'?`<div class="notif" role="status"><button data-act="opennotif" style="all:unset;display:flex;gap:12px;flex:1;cursor:pointer">${LOGO(36)}<span style="flex:1"><span class="spread" style="font-size:12px"><b>THALI</b><small>now</small></span><p><b>Dinner check-in</b></p><p>${pn?`Had the ${esc(S.picked.name.split(',')[0].toLowerCase())}? Tap to log ${fmt(S.picked.price)}.`:'What did you have tonight? Log it in one tap.'}</p></span></button><button class="back" style="margin:-8px -10px 0 0" data-act="closenotif" aria-label="Dismiss">${svg('x',16)}</button></div>`:'';
-phone.classList.toggle('dk',dark()&&!T.splash);phone.innerHTML=(T.splash?'':sbar())+body+nt+sheetHTML()+(T.toast?`<div class="toast" role="status" aria-live="polite">${LK(T.toast)?`<span class="lot" data-lt="${LK(T.toast)}" aria-hidden="true"></span>`:''}<span>${esc(T.toast)}</span></div>`:'');
+phone.classList.toggle('dk',dark()&&!T.splash);phone.classList.toggle('rcd',!!T.sheet);phone.classList.toggle('rcd-in',opening);phone.classList.toggle('rcd-out',closing);phone.innerHTML=(T.splash?'':sbar())+body+nt+sheetHTML()+(T.toast?`<div class="toast isl${T.toastOut?' out':performance.now()-T.toastAt<400?' in':''}" role="status" aria-live="polite">${LK(T.toast)?`<span class="lot" data-lt="${LK(T.toast)}" aria-hidden="true"></span>`:''}${(()=>{const i=T.toast.indexOf('. ');return i>0&&i<T.toast.length-2?`<span class="it"><b>${esc(T.toast.slice(0,i))}</b><small>${esc(T.toast.slice(i+2))}</small></span>`:`<span class="it"><b>${esc(T.toast)}</b></span>`})()}</div>`:'');
 phone.querySelectorAll('.sheet.flat').forEach(sh=>{const b=sh.querySelector('.shb');if(!b||!sh.parentElement)return;const cap=sh.parentElement.clientHeight*.92,hd=sh.querySelector('.shh')?.offsetHeight||0,ft=sh.querySelector('.shf')?.offsetHeight||0,pb=parseFloat(getComputedStyle(sh).paddingBottom)||0;b.style.maxHeight=Math.max(120,cap-hd-ft-pb)+'px'});
 if(T.sheet)for(const ch of phone.children){if(!ch.classList.contains('over-wrap')&&!ch.classList.contains('toast'))ch.inert=true}
 phone.style.background=T.splash||S.stage==='welcome'?'#5719B8':'';phone.style.color=T.splash||S.stage==='welcome'?'#fff':'';
@@ -768,8 +801,20 @@ if(RM()||f>=a.totalFrames-1)a.goToAndStop(a.totalFrames-1,true);else a.goToAndPl
 const NV={};function rollNums(){const scr=document.querySelector('.h1')?.textContent||'',seen={};document.querySelectorAll('.big').forEach(el=>{const sh=el.closest('.sheet'),lab=(sh?'S'+(sh.querySelector('h2,h3,.h1')?.textContent||''):'M'+scr).replace(/[\d,₹]/g,''),i=seen[lab]=(seen[lab]||0)+1;if(el.dataset.roll)return;
 const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let tn;while((tn=w.nextNode())&&!/\d/.test(tn.nodeValue));if(!tn)return;
 const m=tn.nodeValue.match(/[\d,]+/),v=+m[0].replace(/,/g,''),k=lab+'|'+i,old=NV[k];NV[k]=v;if(old==null||old===v||RM())return;
-el.dataset.roll=1;const pre=tn.nodeValue.slice(0,m.index),post=tn.nodeValue.slice(m.index+m[0].length),t0=performance.now(),D=450;tn.nodeValue=pre+old.toLocaleString('en-IN')+post;
-const step=now=>{const u=Math.min(1,(now-t0)/D),e=1-Math.pow(1-u,3);tn.nodeValue=pre+Math.round(old+(v-old)*e).toLocaleString('en-IN')+post;if(u<1&&tn.isConnected)requestAnimationFrame(step);else delete el.dataset.roll};requestAnimationFrame(step)})}
+el.dataset.roll=1;rollTk(el,tn,m,old,v)})}
+/* per-digit ticker: digits roll on their own column, left settles first (ref: Plasma balance count-up) */
+function rollTk(el,tn,m,old,v){const pre=tn.nodeValue.slice(0,m.index),post=tn.nodeValue.slice(m.index+m[0].length),ns=v.toLocaleString('en-IN'),os=old.toLocaleString('en-IN'),up=v>old,L=ns.length,mk=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
+const sr=mk('span','sr');sr.textContent=ns;const tk=mk('span','tk');tk.setAttribute('aria-hidden','true');
+const dIdx=[];for(let i=0;i<L;i++)if(/\d/.test(ns[i]))dIdx.push(i);const nd=dIdx.length;let k=0,T0=0;
+for(let i=0;i<L;i++){const c=ns[i],oc=os[os.length-L+i];if(!/\d/.test(c)){const g=mk('span','tkg');g.textContent=c;tk.append(g);continue}
+const col=mk('span','tkc'),st=mk('span','tks'),hd=mk('span','tkh');hd.textContent=c;st.innerHTML='<i>'+'0123456789'.repeat(4).split('').join('</i><i>')+'</i>';const wr=mk('span','tkw');wr.append(st);col.append(hd,wr);tk.append(col);
+const to=+c,fresh=!/\d/.test(oc||''),fr=fresh?to:+oc,spin=nd-k<=2&&!fresh?1:0,s0=up?fr:30+fr,s1=up?s0+((to-fr+10)%10)+10*spin:s0-((fr-to+10)%10)-10*spin,dur=520+90*k,dist=Math.abs(s1-s0);
+st.style.transform=`translateY(${-s1}em)`;st.animate([{transform:`translateY(${-s0}em)`},{transform:`translateY(${-s1}em)`}],{duration:dur,easing:'cubic-bezier(.16,1,.3,1)'});
+if(dist>2)wr.animate([{filter:'blur(0)'},{filter:'blur(1.4px)',offset:.18},{filter:'blur(0)',offset:.7}],{duration:dur});
+if(fresh)col.animate([{opacity:0,transform:'translateY(.4em)'},{opacity:1,transform:'none'}],{duration:dur*.6,easing:'cubic-bezier(.16,1,.3,1)'});
+T0=Math.max(T0,dur);k++}
+const nodes=[...(pre?[document.createTextNode(pre)]:[]),sr,tk,...(post?[document.createTextNode(post)]:[])];tn.replaceWith(...nodes);
+setTimeout(()=>{delete el.dataset.roll;if(!tk.isConnected)return;const t=document.createTextNode(pre+ns+post);nodes[0].replaceWith(t);nodes.slice(1).forEach(n=>n.remove())},T0+40)}
 let mq=0;new MutationObserver(()=>{rollNums();document.querySelectorAll('.hstage .i3.intro:not([data-p])').forEach(el=>{el.dataset.p=1;setTimeout(()=>play3(el),420)});if(mq)return;mq=requestAnimationFrame(()=>{mq=0;mountLottie()})}).observe(document.body,{childList:true,subtree:true});
 function play3(el){if(!el||RM())return;const k=el.dataset.i3;
 if(HOT[el.dataset.o||k]){warm('steam');el.classList.add('puff');clearTimeout(el._p);el._p=setTimeout(()=>el.classList.remove('puff'),2400)}
